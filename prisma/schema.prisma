@@ -1,0 +1,124 @@
+// SHOGO:CUSTOM-START prisma-header
+// Managed by Shogo. Do not add a datasource `url` or change the generator `provider` — the database URL is configured in prisma.config.ts (Prisma 7+).
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+// SHOGO:CUSTOM-END
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  name      String?
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@map("users")
+}
+
+model Prospect {
+  id            String   @id @default(cuid())
+  name          String
+  industry      String?
+  employeeCount Int?
+  annualRevenue String?
+  website       String?
+  city          String   @default("Hyderabad")
+  state         String   @default("Telangana")
+  status        String   @default("prospecting") // prospecting | qualified | engaged | proposal_sent | negotiation | won | lost | inactive
+  segment       String   @default("enterprise") // enterprise | mid-market | smb
+  source        String?  // linkedin | referral | event | cold-outreach | inbound | web
+  rating        Int      @default(0) // 0-5 lead score
+  notes         String?
+  tags          String?  // comma-separated: gifting, merchandise, print, events
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  contacts Contact[]
+  deals    Deal[]
+
+  @@map("prospects")
+}
+
+model Contact {
+  id         String   @id @default(cuid())
+  name       String
+  email      String?
+  phone      String?
+  title      String?
+  role       String?  // decision-maker | influencer | champion | gatekeeper
+  linkedin   String?
+  notes      String?
+  isPrimary  Boolean  @default(false)
+  prospectId String
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  prospect   Prospect @relation(fields: [prospectId], references: [id], onDelete: Cascade)
+  activities Activity[]
+
+  @@map("contacts")
+}
+
+model Deal {
+  id                String   @id @default(cuid())
+  title             String
+  value             Float
+  currency          String   @default("INR")
+  stage             String   @default("discovery") // discovery | needs_analysis | solution_design | proposal | negotiation | closed_won | closed_lost
+  probability       Int      @default(10) // 0-100
+  expectedCloseDate DateTime?
+  actualCloseDate   DateTime?
+  lossReason        String?
+  notes             String?
+  productCategory   String?  // corporate_gifting | merchandise | print_solutions | full_suite
+  proposalType      String?  // one_time | recurring | annual_contract
+  prospectId        String
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  prospect   Prospect   @relation(fields: [prospectId], references: [id], onDelete: Cascade)
+  activities Activity[]
+  proposals  Proposal[]
+
+  @@map("deals")
+}
+
+model Activity {
+  id          String   @id @default(cuid())
+  type        String   // email | phone | meeting | demo | proposal_sent | follow_up | whatsapp | site_visit | contract_sent
+  subject     String?
+  notes       String?
+  outcome     String?  // positive | neutral | negative | no_response
+  scheduledAt DateTime?
+  completedAt DateTime?
+  dealId      String?
+  contactId   String?
+  createdAt   DateTime @default(now())
+
+  deal    Deal?    @relation(fields: [dealId], references: [id], onDelete: SetNull)
+  contact Contact? @relation(fields: [contactId], references: [id], onDelete: SetNull)
+
+  @@map("activities")
+}
+
+model Proposal {
+  id          String   @id @default(cuid())
+  title       String
+  value       Float
+  status      String   @default("draft") // draft | sent | viewed | accepted | rejected | expired
+  content     String?  // markdown or JSON proposal content
+  validUntil  DateTime?
+  sentAt      DateTime?
+  dealId      String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  deal Deal @relation(fields: [dealId], references: [id], onDelete: Cascade)
+
+  @@map("proposals")
+}

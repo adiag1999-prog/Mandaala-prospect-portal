@@ -1,0 +1,11 @@
+node_modules
+dist
+.shogo
+.git
+*.db
+memory
+scripts
+AGENTS.md
+MEMORY.md
+pyrightconfig.json
+.env
