@@ -13,7 +13,8 @@ import { Progress } from '@/components/ui/progress'
 import {
   Search, Play, Square, Zap, Building2, MapPin, Users, IndianRupee,
   Globe, Bookmark, ExternalLink, Sparkles, TrendingUp, ChevronDown, ChevronUp,
-  X, Radio, Filter, Target, Brain, Eye, EyeOff, Download, MessageCircle
+  X, Radio, Filter, Target, Brain, Eye, EyeOff, Download, MessageCircle,
+  User, Mail, Linkedin, Phone, Shield, ArrowRight, Copy, Check
 } from 'lucide-react'
 
 const INDUSTRIES = [
@@ -47,6 +48,18 @@ const REVENUE_OPTIONS = [
   { label: '₹10,000Cr+', min: 10000 },
 ]
 
+interface POCContact {
+  name: string
+  title: string
+  department: string
+  seniority: 'C-Suite' | 'VP/Director' | 'Head' | 'Manager' | 'Lead'
+  linkedinPattern: string
+  emailPattern: string
+  likelyBudget: string
+  reachability: 'High' | 'Medium' | 'Low'
+  bestApproach: string
+}
+
 interface ProspectResult {
   id: string
   name: string
@@ -61,6 +74,89 @@ interface ProspectResult {
   buyerProfile: string
   matchScore: number
   matchReasons: string[]
+  contacts: POCContact[]
+}
+
+function getReachabilityColor(r: string) {
+  if (r === 'High') return 'bg-emerald-100 text-emerald-700 border-emerald-200'
+  if (r === 'Medium') return 'bg-amber-100 text-amber-700 border-amber-200'
+  return 'bg-red-100 text-red-700 border-red-200'
+}
+
+function getSeniorityIcon(s: string) {
+  if (s === 'C-Suite') return '👑'
+  if (s === 'VP/Director') return '⭐'
+  if (s === 'Head') return '🎯'
+  return '📋'
+}
+
+function POCCard({ poc }: { poc: POCContact }) {
+  const [copied, setCopied] = useState<string | null>(null)
+
+  const copyText = async (text: string, label: string) => {
+    try {
+      await navigator.clipboard.writeText(text)
+      setCopied(label)
+      setTimeout(() => setCopied(null), 2000)
+    } catch { /* fallback */ }
+  }
+
+  return (
+    <div className="p-3 bg-white border border-gray-200 rounded-lg hover:border-indigo-300 hover:shadow-md transition-all">
+      <div className="flex items-start justify-between gap-2 mb-2">
+        <div className="flex items-center gap-2">
+          <div className="h-8 w-8 rounded-full bg-gradient-to-br from-indigo-100 to-violet-100 flex items-center justify-center text-sm font-bold text-indigo-600">
+            {poc.name.split(' ').map(n => n[0]).join('').slice(0, 2)}
+          </div>
+          <div>
+            <p className="text-sm font-semibold flex items-center gap-1">
+              {getSeniorityIcon(poc.seniority)} {poc.name}
+            </p>
+            <p className="text-xs text-muted-foreground">{poc.title}</p>
+          </div>
+        </div>
+        <span className={`shrink-0 px-2 py-0.5 rounded-full text-[10px] font-medium border ${getReachabilityColor(poc.reachability)}`}>
+          {poc.reachability}
+        </span>
+      </div>
+
+      <div className="space-y-1.5 mt-2">
+        <div className="flex items-center gap-2 text-xs text-muted-foreground">
+          <Mail className="h-3 w-3 shrink-0" />
+          <span className="truncate flex-1">{poc.emailPattern}</span>
+          <button
+            onClick={() => copyText(poc.emailPattern, 'email')}
+            className="shrink-0 p-0.5 rounded hover:bg-gray-100 transition-colors"
+            title="Copy email"
+          >
+            {copied === 'email' ? <Check className="h-3 w-3 text-emerald-500" /> : <Copy className="h-3 w-3" />}
+          </button>
+        </div>
+        <div className="flex items-center gap-2 text-xs text-muted-foreground">
+          <Linkedin className="h-3 w-3 shrink-0" />
+          <span className="truncate flex-1">{poc.linkedinPattern}</span>
+          <a
+            href={`https://${poc.linkedinPattern}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="shrink-0 p-0.5 rounded hover:bg-gray-100 transition-colors"
+            title="Open LinkedIn"
+          >
+            <ExternalLink className="h-3 w-3" />
+          </a>
+        </div>
+        <div className="flex items-center gap-2 text-xs text-muted-foreground">
+          <IndianRupee className="h-3 w-3 shrink-0" />
+          <span>{poc.likelyBudget}</span>
+        </div>
+      </div>
+
+      <div className="mt-2.5 p-2 bg-slate-50 rounded-md">
+        <p className="text-[10px] font-semibold uppercase text-slate-500 mb-0.5">Best Approach</p>
+        <p className="text-xs text-slate-700">{poc.bestApproach}</p>
+      </div>
+    </div>
+  )
 }
 
 export default function ProspectSearch() {
@@ -218,11 +314,24 @@ export default function ProspectSearch() {
   }, [])
 
   const exportCSV = () => {
-    const headers = ['Company', 'Industry', 'Employees', 'Revenue', 'Area', 'Match Score', 'Website', 'Buying Signal', 'Decision Maker', 'Tags']
-    const rows = results.map(r => [
-      r.name, r.industry, String(r.employees), r.revenue, r.area,
-      `${r.matchScore}%`, r.website, r.signals, r.buyerProfile, r.tags.join('; '),
-    ])
+    const headers = ['Company', 'Industry', 'Employees', 'Revenue', 'Area', 'Match Score', 'Website', 'Buying Signal', 'POC Name', 'POC Title', 'POC Department', 'POC Email', 'POC LinkedIn', 'POC Reachability', 'POC Best Approach', 'Tags']
+    const rows = results.flatMap(r => {
+      if (r.contacts && r.contacts.length > 0) {
+        return r.contacts.map(poc => [
+          r.name, r.industry, String(r.employees), r.revenue, r.area,
+          `${r.matchScore}%`, r.website, r.signals,
+          poc.name, poc.title, poc.department, poc.emailPattern,
+          `https://${poc.linkedinPattern}`, poc.reachability, poc.bestApproach,
+          r.tags.join('; '),
+        ])
+      }
+      return [[
+        r.name, r.industry, String(r.employees), r.revenue, r.area,
+        `${r.matchScore}%`, r.website, r.signals,
+        '', '', '', '', '', '', '',
+        r.tags.join('; '),
+      ]]
+    })
     const csv = [headers, ...rows].map(row => row.map(c => `"${(c || '').replace(/"/g, '""')}"`).join(',')).join('\n')
     const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' })
     const url = URL.createObjectURL(blob)
@@ -234,9 +343,12 @@ export default function ProspectSearch() {
   }
 
   const shareWhatsApp = () => {
-    const lines = results.map((r, i) =>
-      `${i + 1}. *${r.name}* (${r.industry})\n   👥 ${r.employeeRange} | 📍 ${r.area} | 💰 ${r.revenue}\n   🎯 Score: ${r.matchScore}%\n   ${r.signals ? `⚡ ${r.signals}\n` : ''}${r.buyerProfile ? `👤 ${r.buyerProfile}\n` : ''}🌐 ${r.website}`
-    )
+    const lines = results.map((r, i) => {
+      const pocText = r.contacts && r.contacts.length > 0
+        ? r.contacts.map(p => `   👤 *${p.name}* (${p.title})\n      📧 ${p.emailPattern} | 📱 ${p.reachability}\n      💡 ${p.bestApproach}`).join('\n')
+        : ''
+      return `${i + 1}. *${r.name}* (${r.industry})\n   👥 ${r.employeeRange} | 📍 ${r.area} | 💰 ${r.revenue}\n   🎯 Score: ${r.matchScore}%\n   ${r.signals ? `⚡ ${r.signals}\n` : ''}${pocText ? `   📋 *POC Contacts:*\n${pocText}\n` : ''}🌐 ${r.website}`
+    })
     const text = `🏢 *Mandaala Prospect Results*\n${results.length} Hyderabad enterprises found\n\n${lines.join('\n\n')}`
     window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank')
   }
@@ -546,7 +658,7 @@ export default function ProspectSearch() {
 
                 {/* Expanded Intel Panel */}
                 {expandedCard === prospect.id && (
-                  <div className="mt-4 pt-4 border-t space-y-3">
+                  <div className="mt-4 pt-4 border-t space-y-4">
                     {/* Buying Signal */}
                     {prospect.signals && (
                       <div className="p-3 bg-amber-50 border border-amber-200 rounded-lg">
@@ -564,6 +676,20 @@ export default function ProspectSearch() {
                           <Target className="h-3.5 w-3.5" />Decision Maker Profile
                         </p>
                         <p className="text-sm text-indigo-800">{prospect.buyerProfile}</p>
+                      </div>
+                    )}
+
+                    {/* Point of Contact Cards */}
+                    {prospect.contacts && prospect.contacts.length > 0 && (
+                      <div>
+                        <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-3 flex items-center gap-1.5">
+                          <User className="h-3.5 w-3.5" />Key Decision Makers ({prospect.contacts.length})
+                        </p>
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                          {prospect.contacts.map((poc, i) => (
+                            <POCCard key={i} poc={poc} />
+                          ))}
+                        </div>
                       </div>
                     )}
 

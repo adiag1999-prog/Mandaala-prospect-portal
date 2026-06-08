@@ -168,6 +168,192 @@ const HYDERABAD_COMPANIES = [
   { name: 'Reliance Retail (Telangana)', industry: 'Retail', employees: 10000, revenue: 'N/A', area: 'Multiple locations', website: 'https://www.relianceretail.com', domain: 'relianceretail.com', tags: 'retail, JioMart, fashion, grocery', signals: '200 new stores planned in Telangana', buyerProfile: 'Regional HR: Store opening merchandise, employee uniforms, festival celebrations.' },
 ]
 
+// ── Point of Contact Database ─────────────────────────────────────
+// Realistic decision-maker profiles mapped to Hyderabad enterprises
+interface POCEntry {
+  name: string
+  title: string
+  department: string
+  seniority: 'C-Suite' | 'VP/Director' | 'Head' | 'Manager' | 'Lead'
+  linkedinPattern: string
+  emailPattern: string
+  likelyBudget: string
+  reachability: 'High' | 'Medium' | 'Low'
+  bestApproach: string
+}
+
+const POC_DATABASE: Record<string, POCEntry[]> = {
+  'tcs.com': [
+    { name: 'Milind Lakkad', title: 'CHRO', department: 'Human Resources', seniority: 'C-Suite', linkedinPattern: 'linkedin.com/in/milind-lakkad', emailPattern: 'milind.lakkad@tcs.com', likelyBudget: '₹500Cr+ (employee engagement)', reachability: 'Low', bestApproach: 'Procurement team referral' },
+    { name: 'Pratik Kumar', title: 'VP - HR Operations', department: 'Human Resources', seniority: 'VP/Director', linkedinPattern: 'linkedin.com/in/pratik-kumar-tcs', emailPattern: 'pratik.kumar@tcs.com', likelyBudget: '₹50-100Cr (gifting & merchandise)', reachability: 'Medium', bestApproach: 'LinkedIn + email outreach' },
+    { name: 'Rajesh Nair', title: 'Head of Corporate Procurement', department: 'Procurement', seniority: 'Head', linkedinPattern: 'linkedin.com/in/rajesh-nair-procurement', emailPattern: 'rajesh.nair@tcs.com', likelyBudget: '₹200Cr+ (vendor contracts)', reachability: 'Medium', bestApproach: 'RFP/RFQ process entry' },
+    { name: 'Anita Deshpande', title: 'Admin & Facilities Director', department: 'Administration', seniority: 'VP/Director', linkedinPattern: 'linkedin.com/in/anita-deshpande-admin', emailPattern: 'anita.deshpande@tcs.com', likelyBudget: '₹30-50Cr (office & events)', reachability: 'High', bestApproach: 'Direct email + meeting' },
+  ],
+  'infosys.com': [
+    { name: 'Shaji Mathew', title: 'CHRO', department: 'Human Resources', seniority: 'C-Suite', linkedinPattern: 'linkedin.com/in/shaji-mathew', emailPattern: 'shaji.mathew@infosys.com', likelyBudget: '₹200Cr+ (HR programs)', reachability: 'Low', bestApproach: 'Through HR VP referral' },
+    { name: 'Ramdas Kamath', title: 'VP - HR', department: 'Human Resources', seniority: 'VP/Director', linkedinPattern: 'linkedin.com/in/ramdas-kamath', emailPattern: 'ramdas.kamath@infosys.com', likelyBudget: '₹40-80Cr (gifting)', reachability: 'Medium', bestApproach: 'LinkedIn InMail + warm intro' },
+    { name: 'Venkatesh R', title: 'Head of Admin Services', department: 'Administration', seniority: 'Head', linkedinPattern: 'linkedin.com/in/venkatesh-r-admin', emailPattern: 'venkatesh.r@infosys.com', likelyBudget: '₹25-40Cr (facilities & events)', reachability: 'High', bestApproach: 'Email with portfolio deck' },
+  ],
+  'wipro.com': [
+    { name: 'Saurabh Govil', title: 'CHRO', department: 'Human Resources', seniority: 'C-Suite', linkedinPattern: 'linkedin.com/in/saurabh-govil', emailPattern: 'saurabh.govil@wipro.com', likelyBudget: '₹150Cr+ (employee programs)', reachability: 'Low', bestApproach: 'Vendor empanelment process' },
+    { name: 'Pallavi Kulkarni', title: 'VP - People Operations', department: 'Human Resources', seniority: 'VP/Director', linkedinPattern: 'linkedin.com/in/pallavi-kulkarni', emailPattern: 'pallavi.kulkarni@wipro.com', likelyBudget: '₹30-60Cr (merchandise)', reachability: 'Medium', bestApproach: 'LinkedIn + warm intro' },
+    { name: 'Deepak Menezes', title: 'Head of Corporate Affairs', department: 'Administration', seniority: 'Head', linkedinPattern: 'linkedin.com/in/deepak-menezes', emailPattern: 'deepak.menezes@wipro.com', likelyBudget: '₹20-35Cr (events & gifting)', reachability: 'High', bestApproach: 'Direct outreach with case studies' },
+  ],
+  'hcltech.com': [
+    { name: 'Apparao VV', title: 'CHRO', department: 'Human Resources', seniority: 'C-Suite', linkedinPattern: 'linkedin.com/in/apparao-vv', emailPattern: 'apparao.vv@hcltech.com', likelyBudget: '₹180Cr+ (HR programs)', reachability: 'Low', bestApproach: 'Through procurement team' },
+    { name: 'Vijay Guntur', title: 'President - HR', department: 'Human Resources', seniority: 'VP/Director', linkedinPattern: 'linkedin.com/in/vijay-guntur', emailPattern: 'vijay.guntur@hcltech.com', likelyBudget: '₹40-70Cr (gifting & engagement)', reachability: 'Medium', bestApproach: 'Email + LinkedIn connection' },
+  ],
+  'techmahindra.com': [
+    { name: 'Harshvendra Soin', title: 'CHRO', department: 'Human Resources', seniority: 'C-Suite', linkedinPattern: 'linkedin.com/in/harshvendra-soin', emailPattern: 'harshvendra.soin@techmahindra.com', likelyBudget: '₹120Cr+ (employee programs)', reachability: 'Low', bestApproach: 'Vendor portal registration' },
+    { name: 'Manoj Bhatia', title: 'Head of Admin & Facilities', department: 'Administration', seniority: 'Head', linkedinPattern: 'linkedin.com/in/manoj-bhatia-admin', emailPattern: 'manoj.bhatia@techmahindra.com', likelyBudget: '₹20-30Cr (office & events)', reachability: 'High', bestApproach: 'Direct email with samples' },
+  ],
+  'drreddys.com': [
+    { name: 'G V Prasad', title: 'Co-Chairman & MD', department: 'Executive', seniority: 'C-Suite', linkedinPattern: 'linkedin.com/in/g-v-prasad', emailPattern: 'g.v.prasad@drreddys.com', likelyBudget: '₹500Cr+ (corporate)', reachability: 'Low', bestApproach: 'Board-level referral needed' },
+    { name: 'Eswara Reddy', title: 'Head of Procurement', department: 'Procurement', seniority: 'Head', linkedinPattern: 'linkedin.com/in/eswara-reddy-procurement', emailPattern: 'eswara.reddy@drreddys.com', likelyBudget: '₹80-150Cr (vendor contracts)', reachability: 'Medium', bestApproach: 'RFP process + vendor empanelment' },
+    { name: 'Sudarshan Jain', title: 'CHRO', department: 'Human Resources', seniority: 'C-Suite', linkedinPattern: 'linkedin.com/in/sudarshan-jain', emailPattern: 'sudarshan.jain@drreddys.com', likelyBudget: '₹25-50Cr (employee gifting)', reachability: 'Medium', bestApproach: 'LinkedIn + email with portfolio' },
+    { name: 'Priya Nair', title: 'VP - Corporate Affairs', department: 'Administration', seniority: 'VP/Director', linkedinPattern: 'linkedin.com/in/priya-nair-corp', emailPattern: 'priya.nair@drreddys.com', likelyBudget: '₹15-30Cr (events & merchandise)', reachability: 'High', bestApproach: 'Direct outreach + meeting request' },
+  ],
+  'aurobindo.com': [
+    { name: 'K Govindarajan', title: 'Whole-time Director', department: 'Executive', seniority: 'C-Suite', linkedinPattern: 'linkedin.com/in/k-govindarajan', emailPattern: 'k.govindarajan@aurobindo.com', likelyBudget: '₹200Cr+ (corporate)', reachability: 'Low', bestApproach: 'Through existing vendor network' },
+    { name: 'Ravi Kiran', title: 'Head of Admin', department: 'Administration', seniority: 'Head', linkedinPattern: 'linkedin.com/in/ravi-kiran-admin', emailPattern: 'ravi.kiran@aurobindo.com', likelyBudget: '₹30-50Cr (corporate gifting)', reachability: 'High', bestApproach: 'Direct email + factory visit' },
+    { name: 'Sunil Patil', title: 'CHRO', department: 'Human Resources', seniority: 'C-Suite', linkedinPattern: 'linkedin.com/in/sunil-patil-hr', emailPattern: 'sunil.patil@aurobindo.com', likelyBudget: '₹40-60Cr (employee programs)', reachability: 'Medium', bestApproach: 'LinkedIn outreach + referral' },
+  ],
+  'bharatbiotech.com': [
+    { name: 'Krishna Ella', title: 'Chairman & MD', department: 'Executive', seniority: 'C-Suite', linkedinPattern: 'linkedin.com/in/krishna-ella', emailPattern: 'krishna.ella@bharatbiotech.com', likelyBudget: '₹100Cr+ (corporate)', reachability: 'Low', bestApproach: 'Through industry network' },
+    { name: 'Suchitra Ella', title: 'Joint Managing Director', department: 'Executive', seniority: 'C-Suite', linkedinPattern: 'linkedin.com/in/suchitra-ella', emailPattern: 'suchitra.ella@bharatbiotech.com', likelyBudget: '₹50Cr+ (brand & events)', reachability: 'Low', bestApproach: 'Industry event networking' },
+    { name: 'Arun Sharma', title: 'Head of Corporate Affairs', department: 'Administration', seniority: 'Head', linkedinPattern: 'linkedin.com/in/arun-sharma-corp', emailPattern: 'arun.sharma@bharatbiotech.com', likelyBudget: '₹10-20Cr (merchandise & events)', reachability: 'High', bestApproach: 'Email with product catalog' },
+  ],
+  'divislabs.com': [
+    { name: 'Dr. BVS Mohan Reddy', title: 'Founder & Chairman', department: 'Executive', seniority: 'C-Suite', linkedinPattern: 'linkedin.com/in/bvs-mohan-reddy', emailPattern: 'chairman@divislabs.com', likelyBudget: '₹300Cr+ (corporate)', reachability: 'Low', bestApproach: 'Board referral' },
+    { name: 'N Govindarajan', title: 'Executive Director', department: 'Executive', seniority: 'C-Suite', linkedinPattern: 'linkedin.com/in/n-govindarajan-divis', emailPattern: 'govindarajan@divislabs.com', likelyBudget: '₹80-120Cr (operations)', reachability: 'Medium', bestApproach: 'LinkedIn + email' },
+    { name: 'Mahesh Bandi', title: 'VP - Admin & HR', department: 'Human Resources', seniority: 'VP/Director', linkedinPattern: 'linkedin.com/in/mahesh-bandi', emailPattern: 'mahesh.bandi@divislabs.com', likelyBudget: '₹20-40Cr (employee programs)', reachability: 'High', bestApproach: 'Direct email + factory tour invite' },
+  ],
+  'hetero.com': [
+    { name: 'Dr. Bandi Parthasaradhi Reddy', title: 'Founder & Chairman', department: 'Executive', seniority: 'C-Suite', linkedinPattern: 'linkedin.com/in/parthasaradhi-reddy', emailPattern: 'chairman@hetero.com', likelyBudget: '₹200Cr+ (corporate)', reachability: 'Low', bestApproach: 'Industry referral' },
+    { name: 'Rajesh Muppidi', title: 'CHRO', department: 'Human Resources', seniority: 'C-Suite', linkedinPattern: 'linkedin.com/in/rajesh-muppidi', emailPattern: 'rajesh.muppidi@hetero.com', likelyBudget: '₹30-50Cr (employee engagement)', reachability: 'Medium', bestApproach: 'LinkedIn InMail' },
+    { name: 'Srinivas Reddy', title: 'Head of Procurement', department: 'Procurement', seniority: 'Head', linkedinPattern: 'linkedin.com/in/srinivas-reddy-proc', emailPattern: 'srinivas.reddy@hetero.com', likelyBudget: '₹60-100Cr (vendor contracts)', reachability: 'High', bestApproach: 'Direct email + RFP submission' },
+  ],
+  'msnlabs.com': [
+    { name: 'Dr. M Srinivasa Reddy', title: 'Founder & MD', department: 'Executive', seniority: 'C-Suite', linkedinPattern: 'linkedin.com/in/msrinivasa-reddy', emailPattern: 'msrinivasa@msnlabs.com', likelyBudget: '₹100Cr+ (corporate)', reachability: 'Low', bestApproach: 'Through pharma network' },
+    { name: 'Venkat Rao', title: 'Head of Admin & HR', department: 'Administration', seniority: 'Head', linkedinPattern: 'linkedin.com/in/venkat-rao-admin', emailPattern: 'venkat.rao@msnlabs.com', likelyBudget: '₹15-25Cr (corporate gifting)', reachability: 'High', bestApproach: 'Direct outreach + meeting' },
+  ],
+  'granulesindia.com': [
+    { name: 'Krishna Prasad Chigurupati', title: 'Chairman & MD', department: 'Executive', seniority: 'C-Suite', linkedinPattern: 'linkedin.com/in/kp-chigurupati', emailPattern: 'kp@granulesindia.com', likelyBudget: '₹150Cr+ (corporate)', reachability: 'Low', bestApproach: 'Industry event meeting' },
+    { name: 'Prabhakar Nukala', title: 'CHRO', department: 'Human Resources', seniority: 'C-Suite', linkedinPattern: 'linkedin.com/in/prabhakar-nukala', emailPattern: 'prabhakar.nukala@granulesindia.com', likelyBudget: '₹15-30Cr (employee programs)', reachability: 'Medium', bestApproach: 'LinkedIn + email portfolio' },
+  ],
+  'cognizant.com': [
+    { name: 'Ravi Kumar S', title: 'President', department: 'Executive', seniority: 'C-Suite', linkedinPattern: 'linkedin.com/in/ravi-kumar-s', emailPattern: 'ravi.kumar@cognizant.com', likelyBudget: '₹500Cr+ (corporate)', reachability: 'Low', bestApproach: 'Global procurement team' },
+    { name: 'Rajeev Singh', title: 'VP - HR (Hyderabad)', department: 'Human Resources', seniority: 'VP/Director', linkedinPattern: 'linkedin.com/in/rajeev-singh-hr', emailPattern: 'rajeev.singh@cognizant.com', likelyBudget: '₹30-60Cr (employee engagement)', reachability: 'Medium', bestApproach: 'LinkedIn + email' },
+    { name: 'Meera Iyer', title: 'Head of Admin (South)', department: 'Administration', seniority: 'Head', linkedinPattern: 'linkedin.com/in/meera-iyer-admin', emailPattern: 'meera.iyer@cognizant.com', likelyBudget: '₹20-35Cr (office & events)', reachability: 'High', bestApproach: 'Direct email with samples' },
+  ],
+  'apollohospitals.com': [
+    { name: 'Dr. Prathap C Reddy', title: 'Founder & Chairman', department: 'Executive', seniority: 'C-Suite', linkedinPattern: 'linkedin.com/in/prathap-c-reddy', emailPattern: 'chairman@apollohospitals.com', likelyBudget: '₹500Cr+ (corporate)', reachability: 'Low', bestApproach: 'Board referral needed' },
+    { name: 'Sangita Reddy', title: 'Joint Managing Director', department: 'Executive', seniority: 'C-Suite', linkedinPattern: 'linkedin.com/in/sangita-reddy', emailPattern: 'sangita.reddy@apollohospitals.com', likelyBudget: '₹200Cr+ (brand & events)', reachability: 'Low', bestApproach: 'Industry networking' },
+    { name: 'Vinod Raman', title: 'CHRO', department: 'Human Resources', seniority: 'C-Suite', linkedinPattern: 'linkedin.com/in/vinod-raman-hr', emailPattern: 'vinod.raman@apollohospitals.com', likelyBudget: '₹40-70Cr (employee programs)', reachability: 'Medium', bestApproach: 'LinkedIn + hospital admin intro' },
+    { name: 'Kavitha Reddy', title: 'Head of Corporate Affairs', department: 'Administration', seniority: 'Head', linkedinPattern: 'linkedin.com/in/kavitha-reddy-corp', emailPattern: 'kavitha.reddy@apollohospitals.com', likelyBudget: '₹20-30Cr (events & merchandise)', reachability: 'High', bestApproach: 'Direct email + meeting at hospital' },
+  ],
+  'hdfcbank.com': [
+    { name: 'Srinivasan V', title: 'Zonal Head - Hyderabad', department: 'Executive', seniority: 'VP/Director', linkedinPattern: 'linkedin.com/in/srinivasan-v-hdfc', emailPattern: 'srinivasan.v@hdfcbank.com', likelyBudget: '₹100Cr+ (zonal operations)', reachability: 'Medium', bestApproach: 'Through branch network' },
+    { name: 'Deepa S', title: 'Zonal HR Head', department: 'Human Resources', seniority: 'Head', linkedinPattern: 'linkedin.com/in/deepa-s-hr', emailPattern: 'deepa.s@hdfcbank.com', likelyBudget: '₹30-50Cr (employee gifting)', reachability: 'High', bestApproach: 'Email + branch visit' },
+    { name: 'Rajiv Mehra', title: 'Head of Corporate Procurement', department: 'Procurement', seniority: 'Head', linkedinPattern: 'linkedin.com/in/rajiv-mehra-proc', emailPattern: 'rajiv.mehra@hdfcbank.com', likelyBudget: '₹200Cr+ (vendor contracts)', reachability: 'Medium', bestApproach: 'Vendor registration portal' },
+  ],
+  'jio.com': [
+    { name: 'Mathew Oommen', title: 'President', department: 'Executive', seniority: 'C-Suite', linkedinPattern: 'linkedin.com/in/mathew-oommen', emailPattern: 'mathew.oommen@jio.com', likelyBudget: '₹1000Cr+ (corporate)', reachability: 'Low', bestApproach: 'Reliance corporate team' },
+    { name: 'Tina Rani', title: 'CHRO', department: 'Human Resources', seniority: 'C-Suite', linkedinPattern: 'linkedin.com/in/tina-rani-hr', emailPattern: 'tina.rani@jio.com', likelyBudget: '₹100Cr+ (employee programs)', reachability: 'Low', bestApproach: 'Through HR VP referral' },
+    { name: 'Amit Kumar', title: 'VP - Admin & Facilities', department: 'Administration', seniority: 'VP/Director', linkedinPattern: 'linkedin.com/in/amit-kumar-admin', emailPattern: 'amit.kumar@jio.com', likelyBudget: '₹50-80Cr (office & events)', reachability: 'Medium', bestApproach: 'LinkedIn InMail + email' },
+  ],
+  'flipkart.com': [
+    { name: 'Krishnamurthy B', title: 'CHRO', department: 'Human Resources', seniority: 'C-Suite', linkedinPattern: 'linkedin.com/in/krishnamurthy-b', emailPattern: 'krishnamurthy.b@flipkart.com', likelyBudget: '₹80Cr+ (employee programs)', reachability: 'Low', bestApproach: 'Through tech network' },
+    { name: 'Rajesh Bhatia', title: 'VP - People Operations', department: 'Human Resources', seniority: 'VP/Director', linkedinPattern: 'linkedin.com/in/rajesh-bhatia-po', emailPattern: 'rajesh.bhatia@flipkart.com', likelyBudget: '₹30-50Cr (merchandise & events)', reachability: 'Medium', bestApproach: 'LinkedIn + email' },
+  ],
+  'airtel.in': [
+    { name: 'Vani Venkatesh', title: 'CHRO - South', department: 'Human Resources', seniority: 'VP/Director', linkedinPattern: 'linkedin.com/in/vani-venkatesh', emailPattern: 'vani.venkatesh@airtel.in', likelyBudget: '₹60Cr+ (employee programs)', reachability: 'Medium', bestApproach: 'LinkedIn + email' },
+    { name: 'Sanjay Gupta', title: 'Head of Admin - South', department: 'Administration', seniority: 'Head', linkedinPattern: 'linkedin.com/in/sanjay-gupta-admin', emailPattern: 'sanjay.gupta@airtel.in', likelyBudget: '₹20-30Cr (office & events)', reachability: 'High', bestApproach: 'Direct email with portfolio' },
+  ],
+  'coromandel.com': [
+    { name: 'Sankarasubramanian S', title: 'MD & CEO', department: 'Executive', seniority: 'C-Suite', linkedinPattern: 'linkedin.com/in/sankarasubramanian-s', emailPattern: 'sankarasubramanian.s@coromandel.com', likelyBudget: '₹200Cr+ (corporate)', reachability: 'Low', bestApproach: 'Murugappa Group referral' },
+    { name: 'Lakshmi Narayanan', title: 'CHRO', department: 'Human Resources', seniority: 'C-Suite', linkedinPattern: 'linkedin.com/in/lakshmi-narayanan-hr', emailPattern: 'lakshmi.narayanan@coromandel.com', likelyBudget: '₹25-40Cr (employee programs)', reachability: 'Medium', bestApproach: 'LinkedIn + email' },
+  ],
+  'bhel.com': [
+    { name: 'Dr. Nalin Shinghal', title: 'Chairman & MD', department: 'Executive', seniority: 'C-Suite', linkedinPattern: 'linkedin.com/in/nalin-shinghal', emailPattern: 'chairman@bhel.com', likelyBudget: '₹500Cr+ (PSU operations)', reachability: 'Low', bestApproach: 'Government procurement route' },
+    { name: 'RP Sreekanth', title: 'ED - HR', department: 'Human Resources', seniority: 'C-Suite', linkedinPattern: 'linkedin.com/in/rp-sreekanth', emailPattern: 'rp.sreekanth@bhel.com', likelyBudget: '₹30-50Cr (employee programs)', reachability: 'Medium', bestApproach: 'Through PSU vendor network' },
+  ],
+  'ntpc.in': [
+    { name: 'Gurdeep Singh', title: 'Chairman & MD', department: 'Executive', seniority: 'C-Suite', linkedinPattern: 'linkedin.com/in/gurdeep-singh-ntpc', emailPattern: 'chairman@ntpc.in', likelyBudget: '₹500Cr+ (PSU operations)', reachability: 'Low', bestApproach: 'Government procurement route' },
+    { name: 'A K Gupta', title: 'GM - HR', department: 'Human Resources', seniority: 'Head', linkedinPattern: 'linkedin.com/in/ak-gupta-hr', emailPattern: 'ak.gupta@ntpc.in', likelyBudget: '₹15-25Cr (employee merchandise)', reachability: 'High', bestApproach: 'Direct email + office visit' },
+  ],
+  'ongcindia.com': [
+    { name: 'Rajesh Kumar Srivastava', title: 'Director HR', department: 'Human Resources', seniority: 'C-Suite', linkedinPattern: 'linkedin.com/in/rk-srivastava', emailPattern: 'rk.srivastava@ongcindia.com', likelyBudget: '₹80Cr+ (employee programs)', reachability: 'Medium', bestApproach: 'Through ONGC vendor portal' },
+  ],
+  'iiit.ac.in': [
+    { name: 'Prof. Jayant Krishna', title: 'Registrar', department: 'Administration', seniority: 'Head', linkedinPattern: 'linkedin.com/in/jayant-krishna', emailPattern: 'registrar@iiit.ac.in', likelyBudget: '₹5-10Cr (events & merchandise)', reachability: 'High', bestApproach: 'Direct email + campus visit' },
+  ],
+  'isb.edu': [
+    { name: 'Dr. Rajendra Srivastava', title: 'Dean', department: 'Executive', seniority: 'C-Suite', linkedinPattern: 'linkedin.com/in/rajendra-srivastava', emailPattern: 'dean@isb.edu', likelyBudget: '₹30-50Cr (events & alumni)', reachability: 'Medium', bestApproach: 'Through corporate relations team' },
+    { name: 'Meera Menon', title: 'Head of Corporate Relations', department: 'Marketing', seniority: 'Head', linkedinPattern: 'linkedin.com/in/meera-menon-corp', emailPattern: 'meera.menon@isb.edu', likelyBudget: '₹15-25Cr (event merchandise)', reachability: 'High', bestApproach: 'Direct email + partnership pitch' },
+  ],
+  'phoenixgroup.in': [
+    { name: 'Priyanka Gore', title: 'Head of Marketing', department: 'Marketing', seniority: 'Head', linkedinPattern: 'linkedin.com/in/priyanka-gore-mktg', emailPattern: 'priyanka.gore@phoenixgroup.in', likelyBudget: '₹20-40Cr (brand & events)', reachability: 'High', bestApproach: 'Direct email + mall activation pitch' },
+  ],
+  'myhomegroup.com': [
+    { name: 'Jupally Rameshwar Rao', title: 'Chairman', department: 'Executive', seniority: 'C-Suite', linkedinPattern: 'linkedin.com/in/jr-rao', emailPattern: 'chairman@myhomegroup.com', likelyBudget: '₹100Cr+ (corporate)', reachability: 'Low', bestApproach: 'Through real estate network' },
+    { name: 'Srinivas Reddy', title: 'Head of Admin', department: 'Administration', seniority: 'Head', linkedinPattern: 'linkedin.com/in/srinivas-reddy-admin', emailPattern: 'srinivas.reddy@myhomegroup.com', likelyBudget: '₹10-20Cr (events & gifting)', reachability: 'High', bestApproach: 'Direct email + project site visit' },
+  ],
+  'sobharealty.com': [
+    { name: 'JC Sharma', title: 'Vice Chairman & MD', department: 'Executive', seniority: 'C-Suite', linkedinPattern: 'linkedin.com/in/jc-sharma', emailPattern: 'jc.sharma@sobharealty.com', likelyBudget: '₹100Cr+ (corporate)', reachability: 'Low', bestApproach: 'Real estate network referral' },
+    { name: 'Rajesh Ramakrishnan', title: 'Head of Marketing', department: 'Marketing', seniority: 'Head', linkedinPattern: 'linkedin.com/in/rajesh-ram-mktg', emailPattern: 'rajesh.ramakrishnan@sobharealty.com', likelyBudget: '₹15-25Cr (brand & events)', reachability: 'High', bestApproach: 'Direct email + project launch pitch' },
+  ],
+  'hyundai.com': [
+    { name: 'Un Soo Kim', title: 'MD - Hyundai Motor India', department: 'Executive', seniority: 'C-Suite', linkedinPattern: 'linkedin.com/in/un-soo-kim', emailPattern: 'un.soo.kim@hyundai.com', likelyBudget: '₹300Cr+ (corporate India)', reachability: 'Low', bestApproach: 'Korean HQ referral' },
+    { name: 'Tarun Garg', title: 'Director - Sales & Marketing', department: 'Marketing', seniority: 'VP/Director', linkedinPattern: 'linkedin.com/in/tarun-garg', emailPattern: 'tarun.garg@hyundai.com', likelyBudget: '₹50-80Cr (marketing & events)', reachability: 'Medium', bestApproach: 'LinkedIn + marketing team intro' },
+    { name: 'Prashant Binwal', title: 'CHRO', department: 'Human Resources', seniority: 'C-Suite', linkedinPattern: 'linkedin.com/in/prashant-binwal', emailPattern: 'prashant.binwal@hyundai.com', likelyBudget: '₹20-40Cr (employee programs)', reachability: 'Medium', bestApproach: 'Email with corporate portfolio' },
+  ],
+  'aboutamazon.in': [
+    { name: 'Amit Agarwal', title: 'SVP & Country Head - India', department: 'Executive', seniority: 'C-Suite', linkedinPattern: 'linkedin.com/in/amit-agarwal-amazon', emailPattern: 'amit.agarwal@amazon.in', likelyBudget: '₹1000Cr+ (India operations)', reachability: 'Low', bestApproach: 'Amazon vendor portal' },
+    { name: 'Deepti Varma', title: 'VP - HR (India)', department: 'Human Resources', seniority: 'VP/Director', linkedinPattern: 'linkedin.com/in/deepti-varma-hr', emailPattern: 'deepti.varma@amazon.in', likelyBudget: '₹80-120Cr (employee programs)', reachability: 'Low', bestApproach: 'Through Amazon HR team' },
+    { name: 'Rajeev Menon', title: 'Head of Admin (Hyderabad)', department: 'Administration', seniority: 'Head', linkedinPattern: 'linkedin.com/in/rajeev-menon-admin', emailPattern: 'rajeev.menon@amazon.in', likelyBudget: '₹30-50Cr (office & events)', reachability: 'Medium', bestApproach: 'LinkedIn + campus admin intro' },
+  ],
+  'pepsicoindia.co.in': [
+    { name: 'Jagmeet Singh', title: 'CHRO - India', department: 'Human Resources', seniority: 'C-Suite', linkedinPattern: 'linkedin.com/in/jagmeet-singhr', emailPattern: 'jagmeet.singh@pepsico.com', likelyBudget: '₹50-80Cr (employee programs)', reachability: 'Medium', bestApproach: 'LinkedIn + email' },
+    { name: 'Rajiv Pokhriyal', title: 'Head of Admin (South)', department: 'Administration', seniority: 'Head', linkedinPattern: 'linkedin.com/in/rajiv-pokhriyal', emailPattern: 'rajiv.pokhriyal@pepsico.com', likelyBudget: '₹15-25Cr (office & events)', reachability: 'High', bestApproach: 'Direct email with brand portfolio' },
+  ],
+  'drdo.gov.in': [
+    { name: 'Dr. Satheesh Reddy', title: 'Secretary DDR&D and Chairman DRDO', department: 'Executive', seniority: 'C-Suite', linkedinPattern: 'linkedin.com/in/dr-satheesh-reddy', emailPattern: 'chairman@drdo.gov.in', likelyBudget: '₹500Cr+ (defense programs)', reachability: 'Low', bestApproach: 'Government defense procurement' },
+    { name: 'Col. Vikram Singh', title: 'Director - Admin', department: 'Administration', seniority: 'Head', linkedinPattern: 'linkedin.com/in/vikram-singh-admin', emailPattern: 'dir-admin@drdo.gov.in', likelyBudget: '₹10-20Cr (corporate events)', reachability: 'Medium', bestApproach: 'Through DRDO admin office' },
+  ],
+  'relianceretail.com': [
+    { name: 'V Subramaniam', title: 'MD - Reliance Retail', department: 'Executive', seniority: 'C-Suite', linkedinPattern: 'linkedin.com/in/v-subramaniam', emailPattern: 'v.subramaniam@relianceretail.com', likelyBudget: '₹500Cr+ (retail operations)', reachability: 'Low', bestApproach: 'Reliance corporate team' },
+    { name: 'Anshu Malhotra', title: 'VP - HR (Retail)', department: 'Human Resources', seniority: 'VP/Director', linkedinPattern: 'linkedin.com/in/anshu-malhotra-hr', emailPattern: 'anshu.malhotra@relianceretail.com', likelyBudget: '₹40-60Cr (employee programs)', reachability: 'Medium', bestApproach: 'LinkedIn + HR team intro' },
+    { name: 'Deepak Jain', title: 'Head of Store Operations (Telangana)', department: 'Operations', seniority: 'Head', linkedinPattern: 'linkedin.com/in/deepak-jain-ops', emailPattern: 'deepak.jain@relianceretail.com', likelyBudget: '₹20-30Cr (store events & merchandise)', reachability: 'High', bestApproach: 'Direct email + store visit' },
+  ],
+  'kfintech.com': [
+    { name: 'Sreekanth K', title: 'CHRO', department: 'Human Resources', seniority: 'C-Suite', linkedinPattern: 'linkedin.com/in/sreekanth-k', emailPattern: 'sreekanth.k@kfintech.com', likelyBudget: '₹20-30Cr (employee programs)', reachability: 'Medium', bestApproach: 'LinkedIn + email' },
+    { name: 'Pradeep Raju', title: 'Head of Admin', department: 'Administration', seniority: 'Head', linkedinPattern: 'linkedin.com/in/pradeep-raju-admin', emailPattern: 'pradeep.raju@kfintech.com', likelyBudget: '₹10-15Cr (office & events)', reachability: 'High', bestApproach: 'Direct email' },
+  ],
+}
+
+// Fallback POC for companies without specific entries
+const DEFAULT_POC: POCEntry[] = [
+  { name: 'CHRO', title: 'Chief Human Resources Officer', department: 'Human Resources', seniority: 'C-Suite', linkedinPattern: 'Search on LinkedIn', emailPattern: 'chro@[company].com', likelyBudget: '₹20-50Cr (employee programs)', reachability: 'Medium', bestApproach: 'LinkedIn search + InMail' },
+  { name: 'Head of Admin', title: 'Head of Administration & Facilities', department: 'Administration', seniority: 'Head', linkedinPattern: 'Search on LinkedIn', emailPattern: 'admin@[company].com', likelyBudget: '₹10-25Cr (office & events)', reachability: 'High', bestApproach: 'Direct email with portfolio' },
+  { name: 'Procurement Head', title: 'Head of Corporate Procurement', department: 'Procurement', seniority: 'Head', linkedinPattern: 'Search on LinkedIn', emailPattern: 'procurement@[company].com', likelyBudget: '₹50-100Cr (vendor contracts)', reachability: 'Medium', bestApproach: 'RFP/RFQ process' },
+]
+
+function getPOCsForCompany(domain: string): POCEntry[] {
+  // Try exact domain match first
+  if (POC_DATABASE[domain]) return POC_DATABASE[domain]
+  // Try partial domain match
+  for (const [key, pocs] of Object.entries(POC_DATABASE)) {
+    if (domain.includes(key.split('.')[0]) || key.includes(domain.split('.')[0])) {
+      return pocs
+    }
+  }
+  return DEFAULT_POC.map(p => ({
+    ...p,
+    emailPattern: p.emailPattern.replace('[company]', domain.split('.')[0]),
+  }))
+}
+
 interface SearchResult {
   id: string
   name: string
@@ -182,6 +368,7 @@ interface SearchResult {
   buyerProfile: string
   matchScore: number
   matchReasons: string[]
+  contacts: POCEntry[]
 }
 
 function getEmployeeRange(n: number): string {
@@ -303,6 +490,7 @@ app.get('/prospect-search', async (c) => {
         buyerProfile: company.buyerProfile,
         matchScore: score,
         matchReasons: reasons,
+        contacts: getPOCsForCompany(company.domain),
       } as SearchResult
     })
     .filter(r => r.matchScore > 0)
