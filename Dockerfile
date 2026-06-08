@@ -17,10 +17,11 @@ RUN bun run generate || true
 
 # Build frontend
 FROM generate AS build
+COPY index.html ./
 COPY src ./src
-COPY vite.config.ts ./vite.config.ts
-COPY postcss.config.mjs ./postcss.config.mjs
-COPY components.json ./components.json
+COPY vite.config.ts ./
+COPY postcss.config.mjs ./
+COPY components.json ./
 RUN bun run build
 
 # Production
@@ -32,9 +33,16 @@ RUN bun install --frozen-lockfile --production
 COPY prisma ./prisma
 COPY prisma.config.ts ./prisma.config.ts
 COPY shogo.config.json ./shogo.config.json
+COPY tsconfig.json ./
 COPY server.tsx ./
 COPY custom-routes.ts ./
-COPY tsconfig.json ./
+COPY index.html ./
+COPY vite.config.ts ./
+COPY postcss.config.mjs ./
+COPY components.json ./
+
+# Copy source files needed at runtime
+COPY src/lib ./src/lib
 
 # Copy generated files
 COPY --from=generate /app/src/generated ./src/generated
